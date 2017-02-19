@@ -1,4 +1,4 @@
-To use Time Zones with Oracle requires a bit more set up work
+To use Time Zones with Oracle requires a bit more set up work but provides the greatest flexibility
 
 ## EclipseLink
 
@@ -12,6 +12,8 @@ To use Time Zones with Oracle requires a bit more set up work
     …
 </persistence-unit>
 ```
+
+When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracle` platform you'll be affected by [Bug](https://bugs.eclipse.org/bugs/show_bug.cgi?id=511999).
 
 ## Hibernate
 
@@ -33,4 +35,3 @@ public class SampleEntity {
 ```
 
 Note the Oracle driver module has to be visible to the deployment (e.g [Class Loading in WildFly](https://docs.jboss.org/author/display/WFLY10/Class+Loading+in+WildFly)).
-
