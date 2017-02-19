@@ -29,7 +29,7 @@ This results in the following support matrix.
 | EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | :x:                           |
 | Hibernate   | threeten-jpa-oracle-hibernate   | threeten-jpa-jdbc42-hibernate | threeten-jpa-jdbc42-hibernate |
 
-## JDBC 4.2 (PostgreSQL or H2)
+## JDBC 4.2 and Hibernate (PostgreSQL or H2)
 
 `threeten-jpa-jdbc42-hibernate` contains Hibernate user types which need to be used using `@Type`:
 
