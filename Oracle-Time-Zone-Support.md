@@ -15,7 +15,7 @@ To use Time Zones with Oracle requires a bit more set up work
 
 ## Hibernate
 
-`threeten-jpa-oracle-hibernate` contains Hibernate user types which need to be used using `@Type`:
+`threeten-jpa-oracle-hibernate` contains Hibernate user types which need to be used using `@Type`
 
 ```java
 @Entity
