@@ -34,17 +34,3 @@ public class SampleEntity {
 
 Note the Oracle driver module has to be visible to the deployment (e.g [Class Loading in WildFly](https://docs.jboss.org/author/display/WFLY10/Class+Loading+in+WildFly)).
 
-## JDBC 4.2 (Postgres or H2)
-
-`threeten-jpa-jdbc42-hibernate` contains Hibernate user types which need to be used using `@Type`:
-
-```java
-@Entity
-public class SampleEntity {
-
-  @Column
-  @Type(type = Jdbc42OffsetDateTimeType.NAME)
-  private OffsetDateTime offsetDateTime;
-
-}
-```
