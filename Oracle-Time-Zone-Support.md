@@ -13,7 +13,7 @@ To use Time Zones with Oracle requires a bit more set up work but provides the g
 </persistence-unit>
 ```
 
-When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracle` platform you'll be affected by [Bug](https://bugs.eclipse.org/bugs/show_bug.cgi?id=511999).
+When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracle` platform you'll be affected by [bug 511999](https://bugs.eclipse.org/bugs/show_bug.cgi?id=511999).
 
 ## Hibernate
 
