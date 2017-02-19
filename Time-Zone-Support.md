@@ -1,0 +1,53 @@
+Supporting time zones needs both database and driver support.
+
+Databases that support `TIMESTAMP WITH TIME ZONE`:
+
+ * Oracle
+ * HSQL
+ * H2
+ * PostgreSQL
+ * SQL Server
+
+Unfortunately the driver situation is not perfect:
+
+ * HSQL has a buggy implementations of JDBC 4.2 and therefore can't be supported.
+ * SQL Server has a buggy implementations of JDBC 4.2 and therefore can't be supported.
+ * PostgreSQL converts to UTC when storing.
+ * Oracle does not yet have a JDBC 4.2 driver and supports accessing time zones only through [proprietary APIs](http://docs.oracle.com/cd/E11882_01/appdev.112/e13995/oracle/sql/TIMESTAMPTZ.html).
+
+Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
+
+ * DB2
+ * Derby
+ * Firebird
+ * MySQL
+
+This results in the following support matrix.
+
+|             | Oracle                          | PostgreSQL                    | H2                            |
+| ----------- | ------------------------------- | ----------------------------- | ----------------------------- |
+| EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | :x:                           |
+| Hibernate   | threeten-jpa-oracle-hibernate   | threeten-jpa-jdbc42-hibernate | threeten-jpa-jdbc42-hibernate |
+
+## JDBC 4.2 (PostgreSQL or H2)
+
+`threeten-jpa-jdbc42-hibernate` contains Hibernate user types which need to be used using `@Type`:
+
+```java
+@Entity
+public class SampleEntity {
+
+  @Column
+  @Type(type = Jdbc42OffsetDateTimeType.NAME)
+  private OffsetDateTime offsetDateTime;
+
+}
+```
+
+### PostgreSQL
+
+PostgreSQL requires driver 9.4.1208 or later.
+
+### Oracle
+
+Check out [Oracle Time Zone Support](Oracle-Time-Zone-Support)
