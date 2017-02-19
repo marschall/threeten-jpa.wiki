@@ -46,7 +46,12 @@ public class SampleEntity {
 
 ### PostgreSQL
 
-PostgreSQL requires driver 9.4.1208 or later.
+The following caveats currently apply
+
+ * requires driver 9.4.1208 or later.
+ * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
+ * `OffsetDateTime` is supported with the `TIMESTAMP WITH TIME ZONE` type, however all data is stored in UTC. Eg. when you store `2017-01-16T13:30:02.367+01:00` what is actually stored (and returned) is `2017-01-16T12:30:02.367Z`. This is a [limitation](https://www.postgresql.org/docs/current/static/datatype-datetime.html#AEN6182) of Postgres.
+ * `LocalTime` is limited seconds resolution, see [PR 691](https://github.com/pgjdbc/pgjdbc/pull/691)
 
 ### Oracle
 
