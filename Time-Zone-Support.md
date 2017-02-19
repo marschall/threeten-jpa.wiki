@@ -43,10 +43,13 @@ public class SampleEntity {
 
 }
 ```
+### H2
+
+ * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
 
 ### PostgreSQL
 
-The following caveats currently apply
+The following caveats currently apply:
 
  * requires driver 9.4.1208 or later.
  * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
