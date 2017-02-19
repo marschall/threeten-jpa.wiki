@@ -34,4 +34,6 @@ public class SampleEntity {
 }
 ```
 
+## Class Loading
+
 Note the Oracle driver module has to be visible to the deployment (e.g [Class Loading in WildFly](https://docs.jboss.org/author/display/WFLY10/Class+Loading+in+WildFly)).
