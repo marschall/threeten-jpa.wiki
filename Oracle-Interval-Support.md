@@ -1,4 +1,9 @@
-To use Intervals with Oracle requires a bit more set up work
+We also support mapping Oracle `INTERVAL` to the following types
+
+| Oracle SQL              | Java SE 8   |
+| ----------------------- | ----------- |
+| INTERVAL YEAR TO MONTH  | Period      |
+| INTERVAL DAY TO SECOND  | Duration    |
 
 ## EclipseLink
 
