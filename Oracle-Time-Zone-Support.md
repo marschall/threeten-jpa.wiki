@@ -27,7 +27,7 @@ public class SampleEntity {
 
   @Column
   @Type(type = OracleZonedDateTimeType.NAME)
-  private ZonedDateTime onedDateTime;
+  private ZonedDateTime zonedDateTime;
 
   @Column
   @Type(type = OracleOffsetDateTimeType.NAME)
