@@ -1,4 +1,4 @@
-To use Time Zones with Oracle requires a bit more set up work but provides the greatest flexibility
+Using time zones with Oracle requires a bit more set up work but provides the greatest flexibility
 
 ## EclipseLink
 
