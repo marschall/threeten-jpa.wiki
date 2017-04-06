@@ -13,7 +13,7 @@ Using time zones with Oracle requires a bit more set up work but provides the gr
 </persistence-unit>
 ```
 
-When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracle` platform and mapping `TIMESTAMP WITH TIME ZONE` to `java.sql.Timestamp` or `java.util.Calendar` in addition to `OffsetDateTime` or `ZonedDateTime` you'll be affected by [bug 511999](https://bugs.eclipse.org/bugs/show_bug.cgi?id=511999). As a work around we provided the following platforms:
+When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracle` platform and mapping `TIMESTAMP WITH TIME ZONE` to `java.sql.Timestamp` or `java.util.Calendar` in addition to `OffsetDateTime` or `ZonedDateTime` you'll be affected by [bug 511999](https://bugs.eclipse.org/bugs/show_bug.cgi?id=511999). As a work around we provide the following platforms:
  * com.github.marschall.threeten.jpa.oracle.PatchedOracle11Platform
  * com.github.marschall.threeten.jpa.oracle.PatchedOracle12Platform
 
