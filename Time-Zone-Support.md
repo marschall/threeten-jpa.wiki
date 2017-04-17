@@ -13,7 +13,8 @@ Unfortunately the driver situation is not perfect:
  * HSQL has a buggy implementations of JDBC 4.2 and therefore can't be supported.
  * SQL Server has a buggy implementations of JDBC 4.2 and therefore can't be supported, see [#6](https://github.com/Microsoft/mssql-jdbc/issues/6).
  * PostgreSQL converts to UTC when storing.
- * Oracle does not yet have a JDBC 4.2 driver and supports accessing time zones only through [proprietary APIs](https://docs.oracle.com/database/121/JAJDB/oracle/sql/TIMESTAMPTZ.html).
+ * Oracle has a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
+) when retrieving a `ZonedDateTeime`, this can be worked by using [proprietary APIs](https://docs.oracle.com/database/121/JAJDB/oracle/sql/TIMESTAMPTZ.html).
 
 Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
 
@@ -26,7 +27,7 @@ This results in the following support matrix.
 
 |             | Oracle                          | PostgreSQL                    | H2                            |
 | ----------- | ------------------------------- | ----------------------------- | ----------------------------- |
-| EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | :x:                           |
+| EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | threeten-jpa-h2-eclipselink   |
 | Hibernate   | threeten-jpa-oracle-hibernate   | threeten-jpa-jdbc42-hibernate | threeten-jpa-jdbc42-hibernate |
 
 ## JDBC 4.2 and Hibernate (PostgreSQL or H2)
@@ -43,6 +44,22 @@ public class SampleEntity {
 
 }
 ```
+
+
+## JDBC 4.2 and EclipseLink (H2 only)
+
+`threeten-jpa-h2-eclipselink` contains JPA attribute converters which need to be listed in `persistence.xml`:
+
+```java
+@Entity
+public class SampleEntity {
+
+  @Column
+  private OffsetDateTime offsetDateTime;
+
+}
+```
+
 ### H2
 
 The following limitations currently apply:
