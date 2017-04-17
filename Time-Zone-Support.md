@@ -60,6 +60,8 @@ public class SampleEntity {
 }
 ```
 
+## Limitations
+
 ### H2
 
 The following limitations currently apply:
