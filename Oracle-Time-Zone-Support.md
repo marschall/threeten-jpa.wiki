@@ -19,7 +19,7 @@ When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracl
 
 ## Hibernate
 
-`threeten-jpa-oracle-hibernate` contains Hibernate user types which need to be used using `@Type`
+As of ojdbc 12.2.0.1 we recommend using Hibernate user types from `threeten-jpa-jdbc42-hibernate` for `OffsetDateTime` and `LocalDateTime`. User types from `threeten-jpa-oracle-hibernate` should only be used until [bug 25792016](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016) is fixed.
 
 ```java
 @Entity
@@ -30,7 +30,7 @@ public class SampleEntity {
   private ZonedDateTime zonedDateTime;
 
   @Column
-  @Type(type = OracleOffsetDateTimeType.NAME)
+  @Type(type = Jdbc42OffsetDateTimeType.NAME)
   private OffsetDateTime offsetDateTime;
 
 }
