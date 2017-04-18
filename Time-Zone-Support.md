@@ -14,7 +14,7 @@ Unfortunately the driver situation is not perfect:
  * SQL Server has a buggy implementations of JDBC 4.2 and therefore can't be supported, see [#6](https://github.com/Microsoft/mssql-jdbc/issues/6).
  * PostgreSQL converts to UTC when storing.
  * Oracle has a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
-) when retrieving a `ZonedDateTeime`, this can be worked by using [proprietary APIs](https://docs.oracle.com/database/121/JAJDB/oracle/sql/TIMESTAMPTZ.html).
+) when retrieving a `ZonedDateTeime`, this can be worked by using [proprietary APIs](https://docs.oracle.com/database/122/JAJDB/oracle/sql/TIMESTAMPTZ.html).
 
 Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
 
