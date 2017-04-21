@@ -45,6 +45,7 @@ public class SampleEntity {
 }
 ```
 
+H2 suffers from [#496](https://github.com/h2database/h2database/pull/496) we provide `com.github.marschall.threeten.jpa.h2.PatchedH2Platform` as a work around.
 
 ## JDBC 4.2 and EclipseLink (H2 only)
 
