@@ -47,6 +47,9 @@ public class SampleEntity {
 
 H2 suffers from [#496](https://github.com/h2database/h2database/pull/496) we provide `com.github.marschall.threeten.jpa.h2.PatchedH2Platform` as a work around.
 
+Oracle is theoretically doable but suffers from a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
+) when retrieving a `ZonedDateTeime`
+
 ## EclipseLink (H2 and SQL Sever)
 
 The `threeten-jpa-h2-eclipselink` and `threeten-jpa-mssql-eclipselink` modules contain JPA attribute converters which need to be listed in `persistence.xml`:
