@@ -26,9 +26,10 @@ Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
 This results in the following support matrix.
 
 |             | Oracle                          | PostgreSQL                    | H2                            |
+SQL Server                     |
 | ----------- | ------------------------------- | ----------------------------- | ----------------------------- |
-| EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | threeten-jpa-h2-eclipselink   |
-| Hibernate   | threeten-jpa-oracle-hibernate   | threeten-jpa-jdbc42-hibernate | threeten-jpa-jdbc42-hibernate |
+| EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | threeten-jpa-h2-eclipselink   | threeten-jpa-mssql-eclipselink |
+| Hibernate   | threeten-jpa-oracle-hibernate   | threeten-jpa-jdbc42-hibernate | threeten-jpa-jdbc42-hibernate | :x:                            |
 
 ## JDBC 4.2 and Hibernate (PostgreSQL or H2)
 
@@ -47,9 +48,9 @@ public class SampleEntity {
 
 H2 suffers from [#496](https://github.com/h2database/h2database/pull/496) we provide `com.github.marschall.threeten.jpa.h2.PatchedH2Platform` as a work around.
 
-## JDBC 4.2 and EclipseLink (H2 only)
+## EclipseLink (H2 and SQL Sever)
 
-`threeten-jpa-h2-eclipselink` contains JPA attribute converters which need to be listed in `persistence.xml`:
+The `threeten-jpa-h2-eclipselink` and `threeten-jpa-mssql-eclipselink` modules contain JPA attribute converters which need to be listed in `persistence.xml`:
 
 ```java
 @Entity
@@ -64,6 +65,12 @@ public class SampleEntity {
 ## Limitations
 
 ### H2
+
+The following limitations currently apply:
+
+ * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
+
+### SQL Server
 
 The following limitations currently apply:
 
