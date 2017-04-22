@@ -25,9 +25,8 @@ Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
 
 This results in the following support matrix.
 
-|             | Oracle                          | PostgreSQL                    | H2                            |
-SQL Server                     |
-| ----------- | ------------------------------- | ----------------------------- | ----------------------------- |
+|             | Oracle                          | PostgreSQL                    | H2                            | SQL Server                     |
+| ----------- | ------------------------------- | ----------------------------- | ----------------------------- | ------------------------------ |
 | EclipseLink | threeten-jpa-oracle-eclipselink | :x:                           | threeten-jpa-h2-eclipselink   | threeten-jpa-mssql-eclipselink |
 | Hibernate   | threeten-jpa-oracle-hibernate   | threeten-jpa-jdbc42-hibernate | threeten-jpa-jdbc42-hibernate | :x:                            |
 
