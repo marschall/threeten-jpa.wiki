@@ -45,7 +45,7 @@ public class SampleEntity {
 }
 ```
 
-H2 suffers from [#496](https://github.com/h2database/h2database/pull/496) we provide `com.github.marschall.threeten.jpa.h2.PatchedH2Platform` as a work around.
+H2 1.4.195 or later is recommended.
 
 Oracle is theoretically doable but suffers from a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
 ) when retrieving a `ZonedDateTeime`
