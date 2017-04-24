@@ -45,8 +45,6 @@ public class SampleEntity {
 }
 ```
 
-H2 1.4.195 or later is recommended.
-
 Oracle is theoretically doable but suffers from a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
 ) when retrieving a `ZonedDateTeime`
 
@@ -71,6 +69,7 @@ public class SampleEntity {
 The following limitations currently apply:
 
  * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
+ * 1.4.195 or later is recommended
 
 ### SQL Server
 
