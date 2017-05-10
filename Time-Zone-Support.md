@@ -73,8 +73,7 @@ public class SampleEntity {
 The following limitations currently apply:
 
  * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
- * 2.4.0 or later is needed
- * When using literals the offset has to be added again, e.g. instead of `1960-01-01 23:03:20+05:00` you need to use `CAST('1960-01-01 23:03:20+05:00' AS TIMESTAMP WITH TIME ZONE) + INTERVAL '5:00' HOUR TO MINUTE`, this seems to be a bug
+ * 2.4.1 or later is needed
 
 ### H2
 
