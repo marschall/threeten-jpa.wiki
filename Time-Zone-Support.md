@@ -30,7 +30,7 @@ This results in the following support matrix.
 | H2          | threeten-jpa-h2-eclipselink     | threeten-jpa-jdbc42-hibernate |
 | Oracle      | threeten-jpa-oracle-eclipselink | threeten-jpa-oracle-hibernate |
 | PostgreSQL  | :x:                             | threeten-jpa-jdbc42-hibernate |
-| SQL Server  | threeten-jpa-mssql-eclipselink  | :x:                           |
+| SQL Server  | threeten-jpa-mssql-eclipselink  | threeten-jpa-mssql-hibernate  |
 
 
 ## JDBC 4.2 and Hibernate (PostgreSQL, H2, HSQLDB)
