@@ -87,6 +87,7 @@ The following limitations currently apply:
 The following limitations currently apply:
 
  * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
+ * Only timestamps in the Gregorian calendar work, timestamps in the Julian calendar do not work.
 
 ### PostgreSQL
 
@@ -99,3 +100,8 @@ The following limitations currently apply:
 ### Oracle
 
 Check out [Oracle Time Zone Support](Oracle-Time-Zone-Support)
+
+
+### ZonedDateTime emulation
+
+For databases that support only `OffsetDateTime` there is limited support for [ZonedDateTime emulation](ZonedDateTime-emulation)
