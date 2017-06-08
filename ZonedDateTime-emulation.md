@@ -26,6 +26,25 @@ It is important that the `TIMESTAMP WITH TIME ZONE` column is the first one and 
 
 Querying on the composite attribute (the one in your Entity) is quite limited, for example ordering is always done by the timestamp value first and the zone name second, equality comparisons (=) always consider the name of the time zone and a lot of comparisons (&lt;, &lt;=, &gt;=, &gt;) are not available.
 
+These limitations do not apply when the "timestamp_utc" and "zoneid" properties are used in JPQL
+
+```sql
+SELECT t
+FROM MyEntity t
+ORDER BY t.zonedDateTimeColumn.zoneid
+```
+
+```sql
+SELECT t
+FROM MyEntity t
+WHERE t.zonedDateTimeColumn.timestamp_utc &lt; :value
+```
+
+```sql
+SELECT t
+FROM MyEntity t
+WHERE t.zonedDateTimeColumn.zoneid = :zoneid
+```
 ## Examples
 
 Have a look at the [schema sample](https://github.com/marschall/threeten-jpa/blob/master/threeten-jpa-test/src/main/resources/postgres-schema.sql#L20) and the 
