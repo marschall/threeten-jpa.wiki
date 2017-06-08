@@ -2,7 +2,7 @@ A lot of JDBC drivers only support `OffsetDateTime` and not `ZonedDateTime`. How
 
 The `threeten-jpa-zoned-hibernate` provides the `ZonedDateTimeType` Hibernate composite type which maps two such columns to a `ZonedDateTime` field.
 
-## Set up
+## Set Up
 
 You need two columns to hold the timestamp in UTC and the zone id. On our JVM the longest zone id fits in `VARCHAR(32)` but you can also make the column wider
 ```sql
@@ -21,6 +21,10 @@ On the Java side you have to set the type an map both columns
   private ZonedDateTime zonedDateTime;
 ```
 It is important that the `TIMESTAMP WITH TIME ZONE` column is the first one and the `VARCHAR` is the second one.
+
+## Querying
+
+Querying on the composite attribute (the one in your Entity) is quite limited, for example ordering is always done by the timestamp value first and the zone name second, equality comparisons (=) always consider the name of the time zone and a lot of comparisons (&lt;, &lt;=, &gt;=, &gt;) are not available.
 
 ## Examples
 
