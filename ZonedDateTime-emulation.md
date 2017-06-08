@@ -24,7 +24,7 @@ It is important that the `TIMESTAMP WITH TIME ZONE` column is the first one and 
 
 ## Querying
 
-Querying on the composite attribute (the one in your entity) is quite limited. For example ordering is always done by the timestamp value first and the zone name second, equality comparisons (=) always consider the name of the time zone and a lot of comparisons (&lt;, &lt;=, &gt;=, &gt;) are not available.
+Querying on the composite attribute (the one in your entity) is quite limited. For example ordering is always done by the timestamp value first and the zone id second, equality comparisons (=) always consider the name of the time zone and a lot of comparisons (&lt;, &lt;=, &gt;=, &gt;) are not available.
 
 These limitations do not apply when the "timestamp_utc" and "zoneid" properties are used in JPQL
 
