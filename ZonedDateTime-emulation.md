@@ -45,6 +45,9 @@ SELECT t
 FROM MyEntity t
 WHERE t.zonedDateTimeColumn.zoneid = :zoneid
 ```
+
+These options are not available in Criteria API.
+
 ## Examples
 
 Have a look at the [schema sample](https://github.com/marschall/threeten-jpa/blob/master/threeten-jpa-test/src/main/resources/postgres-schema.sql#L20) and the 
