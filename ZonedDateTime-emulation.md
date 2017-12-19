@@ -1,4 +1,4 @@
-A lot of JDBC drivers only support `OffsetDateTime` and not `ZonedDateTime`. However `ZonedDateTime` support can be emulated using a `TIMESTAMP WITH TIME ZONE` column holding the timestamp and a `VARCHAR` field holding the zone id.
+A lot of JDBC drivers only support `OffsetDateTime` and not `ZonedDateTime` as it is not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).. However `ZonedDateTime` support can be emulated using a `TIMESTAMP WITH TIME ZONE` column holding the timestamp and a `VARCHAR` field holding the zone id.
 
 The `threeten-jpa-zoned-hibernate` provides the `ZonedDateTimeType` Hibernate composite type which maps two such columns to a `ZonedDateTime` field.
 
