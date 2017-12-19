@@ -72,14 +72,14 @@ public class SampleEntity {
 
 The following limitations currently apply:
 
- * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
+ * `ZonedDateTime` is not supported, check out [ZonedDateTime emulation](ZonedDateTime-emulation).
  * 2.4.1 or later is needed
 
 ### H2
 
 The following limitations currently apply:
 
- * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
+ * `ZonedDateTime` is not supported, check out [ZonedDateTime emulation](ZonedDateTime-emulation).
  * 1.4.195 or later is recommended
 
 ### SQL Server
@@ -94,8 +94,8 @@ The following limitations currently apply:
 The following limitations currently apply:
 
  * requires driver 9.4.1208 or later.
- * `ZonedDateTime` is not supported, it is also not mentioned in the [JDBC 4.2 specification](http://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html).
- * `OffsetDateTime` is supported with the `TIMESTAMP WITH TIME ZONE` type, however all data is stored in UTC. Eg. when you store `2017-01-16T13:30:02.367+01:00` what is actually stored (and returned) is `2017-01-16T12:30:02.367Z`. This is a [limitation](https://www.postgresql.org/docs/current/static/datatype-datetime.html#AEN6247) of PostgreSQL. If you want to keep the information what the original time zone was you have to store it in an additional field. This can for example be achieved with a Hibernate UserType that operates on two columns.
+ * `ZonedDateTime` is not supported, check out [ZonedDateTime emulation](ZonedDateTime-emulation).
+ * `OffsetDateTime` is supported with the `TIMESTAMP WITH TIME ZONE` type, however all data is stored in UTC. Eg. when you store `2017-01-16T13:30:02.367+01:00` what is actually stored (and returned) is `2017-01-16T12:30:02.367Z`. This is a [limitation](https://www.postgresql.org/docs/current/static/datatype-datetime.html#AEN6247) of PostgreSQL. If you want to keep the information what the original time zone, check out [ZonedDateTime emulation](ZonedDateTime-emulation).
 
 ### Oracle
 
