@@ -37,7 +37,7 @@ ORDER BY t.zonedDateTimeColumn.zoneid
 ```sql
 SELECT t
 FROM MyEntity t
-WHERE t.zonedDateTimeColumn.timestamp_utc &lt; :value
+WHERE t.zonedDateTimeColumn.timestamp_utc < :value
 ```
 
 ```sql
