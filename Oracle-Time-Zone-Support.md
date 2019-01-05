@@ -19,7 +19,7 @@ When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracl
 
 ## Hibernate
 
-As of ojdbc8 18.3 we recommend using Hibernate user types from `threeten-jpa-jdbc42-hibernate` for `OffsetDateTime`, `ZonedDateTime` and `LocalDateTime`. User types from `threeten-jpa-oracle-hibernate` should only be used for `Duration` and `Period` support.
+As of ojdbc8 18.3 we recommend using Hibernate user types from `threeten-jpa-jdbc42-hibernate` for `OffsetDateTime`, `ZonedDateTime` and `LocalDateTime`. User types from `threeten-jpa-oracle-hibernate` should only be used for [Oracle Interval Support](Oracle-Interval-Support).
 
 ```java
 @Entity
