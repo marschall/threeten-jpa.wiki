@@ -12,8 +12,6 @@ Unfortunately the driver situation is not perfect:
 
  * SQL Server has a buggy implementations of JDBC 4.2 and therefore can't be supported, see [#6](https://github.com/Microsoft/mssql-jdbc/issues/6).
  * PostgreSQL converts to UTC when storing.
- * Oracle has a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
-) when retrieving a `ZonedDateTeime`, this can be worked by using [proprietary APIs](https://docs.oracle.com/database/122/JAJDB/oracle/sql/TIMESTAMPTZ.html).
 
 Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
 
@@ -28,12 +26,12 @@ This results in the following support matrix.
 | ----------- | ------------------------------- | ----------------------------- |
 | HSQLDB      | :x:                             | threeten-jpa-jdbc42-hibernate |
 | H2          | threeten-jpa-h2-eclipselink     | threeten-jpa-jdbc42-hibernate |
-| Oracle      | threeten-jpa-oracle-eclipselink | threeten-jpa-oracle-hibernate |
+| Oracle      | threeten-jpa-oracle-eclipselink | threeten-jpa-jdbc42-hibernate |
 | PostgreSQL  | :x:                             | threeten-jpa-jdbc42-hibernate |
 | SQL Server  | threeten-jpa-mssql-eclipselink  | threeten-jpa-mssql-hibernate  |
 
 
-## JDBC 4.2 and Hibernate (PostgreSQL, H2, HSQLDB)
+## JDBC 4.2 and Hibernate (PostgreSQL, H2, HSQLDB, Oracle)
 
 `threeten-jpa-jdbc42-hibernate` contains Hibernate user types which need to be used using `@Type`:
 
@@ -47,9 +45,6 @@ public class SampleEntity {
 
 }
 ```
-
-Oracle is theoretically doable but suffers from a [bug](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016
-) when retrieving a `ZonedDateTeime`
 
 ## EclipseLink (H2 and SQL Sever)
 
