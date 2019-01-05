@@ -19,14 +19,14 @@ When using the `Oracle11` and `Oracle12` platforms instead of the generic `Oracl
 
 ## Hibernate
 
-As of ojdbc 12.2.0.1 we recommend using Hibernate user types from `threeten-jpa-jdbc42-hibernate` for `OffsetDateTime` and `LocalDateTime`. User types from `threeten-jpa-oracle-hibernate` should only be used until [bug 25792016](https://support.oracle.com/epmos/faces/BugDisplay?id=25792016) is fixed.
+As of ojdbc8 18.3 we recommend using Hibernate user types from `threeten-jpa-jdbc42-hibernate` for `OffsetDateTime`, `ZonedDateTime` and `LocalDateTime`. User types from `threeten-jpa-oracle-hibernate` should only be used for `Duration` and `Period` support.
 
 ```java
 @Entity
 public class SampleEntity {
 
   @Column
-  @Type(type = OracleZonedDateTimeType.NAME)
+  @Type(type = Jdbc42ZonedDateTimeType.NAME)
   private ZonedDateTime zonedDateTime;
 
   @Column
@@ -38,4 +38,4 @@ public class SampleEntity {
 
 ## Class Loading
 
-Note the Oracle driver module has to be visible to the deployment (e.g [Class Loading in WildFly](https://docs.jboss.org/author/display/WFLY10/Class+Loading+in+WildFly)).
+Note the Oracle driver module has to be visible to the deployment (e.g [Class Loading in WildFly](https://docs.jboss.org/author/display/WFLY/Class+Loading+in+WildFly)).
