@@ -1,4 +1,4 @@
-Using time zones with Oracle requires a bit more set up work but provides the greatest flexibility
+Using time zones with Oracle provides the greatest flexibility as both `OffsetDateTime` and `ZondedDateTime` are natively supported.
 
 ## EclipseLink
 
