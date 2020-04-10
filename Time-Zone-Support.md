@@ -82,6 +82,7 @@ The following limitations currently apply:
 
  * `ZonedDateTime` is not supported, check out [ZonedDateTime emulation](ZonedDateTime-emulation).
  * Only timestamps in the Gregorian calendar work, timestamps in the Julian calendar do not work.
+ * set `sendTimeAsDatetime=false` see mssql-jdbc/issues#1182
 
 ### PostgreSQL
 
