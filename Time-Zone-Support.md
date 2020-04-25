@@ -2,7 +2,7 @@ Supporting time zones needs both database and driver support.
 
 Databases that support `TIMESTAMP WITH TIME ZONE`:
 
- * DB2 on z/OS
+ * DB2 on z/OS (*)
  * HSQL
  * H2
  * Oracle
@@ -25,6 +25,7 @@ This results in the following support matrix.
 
 |             | EclipseLink                     | Hibernate                     |
 | ----------- | ------------------------------- | ----------------------------- |
+| DB2 z/OS    | :x:                             | threeten-jpa-jdbc42-hibernate |
 | HSQLDB      | :x:                             | threeten-jpa-jdbc42-hibernate |
 | H2          | threeten-jpa-h2-eclipselink     | threeten-jpa-jdbc42-hibernate |
 | Oracle      | threeten-jpa-oracle-eclipselink | threeten-jpa-jdbc42-hibernate |
@@ -102,3 +103,5 @@ Check out [Oracle Time Zone Support](Oracle-Time-Zone-Support)
 ### ZonedDateTime emulation
 
 For databases that support only `OffsetDateTime` there is limited support for [ZonedDateTime emulation](ZonedDateTime-emulation)
+
+(*) we haven't verified this as we do not a have a z/OS host for testing
