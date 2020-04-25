@@ -2,9 +2,10 @@ Supporting time zones needs both database and driver support.
 
 Databases that support `TIMESTAMP WITH TIME ZONE`:
 
- * Oracle
+ * DB2 on z/OS
  * HSQL
  * H2
+ * Oracle
  * PostgreSQL
  * SQL Server
 
@@ -14,9 +15,10 @@ Unfortunately the driver situation is not perfect:
 
 Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
 
- * DB2
+ * DB2 LUW
  * Derby
  * Firebird
+ * MariaDB
  * MySQL
 
 This results in the following support matrix.
@@ -30,7 +32,7 @@ This results in the following support matrix.
 | SQL Server  | threeten-jpa-mssql-eclipselink  | threeten-jpa-jdbc42-hibernate |
 
 
-## JDBC 4.2 and Hibernate (H2, HSQLDB, Oracle, PostgreSQL, SQL Server)
+## JDBC 4.2 and Hibernate (DB2 z/OS, H2, HSQLDB, Oracle, PostgreSQL, SQL Server)
 
 `threeten-jpa-jdbc42-hibernate` contains Hibernate user types which need to be used using `@Type`:
 
