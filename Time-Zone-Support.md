@@ -11,6 +11,7 @@ Databases that support `TIMESTAMP WITH TIME ZONE`:
 
 Unfortunately the driver situation is not perfect:
 
+ * IBM does not ship a JDBC 4.2 driver for DB2.
  * PostgreSQL converts to UTC when storing.
 
 Databases that do *not* support `TIMESTAMP WITH TIME ZONE`:
@@ -25,7 +26,6 @@ This results in the following support matrix.
 
 |             | EclipseLink                     | Hibernate                     |
 | ----------- | ------------------------------- | ----------------------------- |
-| DB2 z/OS    | :x:                             | threeten-jpa-jdbc42-hibernate |
 | HSQLDB      | :x:                             | threeten-jpa-jdbc42-hibernate |
 | H2          | threeten-jpa-h2-eclipselink     | threeten-jpa-jdbc42-hibernate |
 | Oracle      | threeten-jpa-oracle-eclipselink | threeten-jpa-jdbc42-hibernate |
@@ -33,7 +33,7 @@ This results in the following support matrix.
 | SQL Server  | threeten-jpa-mssql-eclipselink  | threeten-jpa-jdbc42-hibernate |
 
 
-## JDBC 4.2 and Hibernate (DB2 z/OS, H2, HSQLDB, Oracle, PostgreSQL, SQL Server)
+## JDBC 4.2 and Hibernate (H2, HSQLDB, Oracle, PostgreSQL, SQL Server)
 
 `threeten-jpa-jdbc42-hibernate` contains Hibernate user types which need to be used using `@Type`:
 
@@ -103,5 +103,3 @@ Check out [Oracle Time Zone Support](Oracle-Time-Zone-Support)
 ### ZonedDateTime emulation
 
 For databases that support only `OffsetDateTime` there is limited support for [ZonedDateTime emulation](ZonedDateTime-emulation)
-
-(*) we haven't verified this as we do not a have a z/OS host for testing
