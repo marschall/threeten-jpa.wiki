@@ -2,7 +2,7 @@ Supporting time zones needs both database and driver support.
 
 Databases that support `TIMESTAMP WITH TIME ZONE`:
 
- * DB2 on z/OS (*)
+ * DB2 on z/OS
  * HSQL
  * H2
  * Oracle
