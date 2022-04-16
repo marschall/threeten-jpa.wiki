@@ -27,7 +27,7 @@ This results in the following support matrix.
 |             | EclipseLink                     | Hibernate                     |
 | ----------- | ------------------------------- | ----------------------------- |
 | HSQLDB      | :x:                             | threeten-jpa-jdbc42-hibernate |
-| H2          | threeten-jpa-h2-eclipselink     | threeten-jpa-jdbc42-hibernate |
+| H2          | :x:                             | threeten-jpa-jdbc42-hibernate |
 | Oracle      | threeten-jpa-oracle-eclipselink | threeten-jpa-jdbc42-hibernate |
 | PostgreSQL  | :x:                             | threeten-jpa-jdbc42-hibernate |
 | SQL Server  | threeten-jpa-mssql-eclipselink  | threeten-jpa-jdbc42-hibernate |
